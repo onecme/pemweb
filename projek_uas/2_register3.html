@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrasi - Sistem Informasi Tugas Akhir</title>
+
+  <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="assets/plugins/fontawesome-free/css/all.min.css">
+  <!-- icheck bootstrap -->
+  <link rel="stylesheet" href="assets/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="assets/css/adminlte.min.css">
+
+  <style>
+    #efekMengetik {
+      font-size: 40px;
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body class="hold-transition register-page">
+  <div id="efekMengetik">
+
+  </div>
+
+
+  <div class="register-box">
+    <div class="register-logo">
+      <a href="#"><b>Registrasi User</b></a>
+    </div>
+
+    <div class="card">
+      <div class="card-body register-card-body">
+
+        <form action="3_home.html" id="form">
+          <div class="input-group mb-3">
+            <input type="text" class="form-control" placeholder="Nama Lengkap Mahasiswa" id="namaLengkap">
+            <div class="input-group-append">
+              <div class="input-group-text">
+                <span class="fas fa-user"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-group mb-3">
+            <input type="text" class="form-control" placeholder="Asal Prodi Mahasiswa" id="prodi">
+            <div class="input-group-append">
+              <div class="input-group-text">
+                <span class="fas fa-user"></span>
+              </div>
+            </div>
+
+          </div>
+          <div class="input-group mb-3">
+            <input type="password" class="form-control" placeholder="Username" id="username">
+            <div class="input-group-append">
+              <div class="input-group-text">
+                <span class="fas fa-lock"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-group mb-3">
+            <input type="password" class="form-control" placeholder="Password" id="password">
+            <div class="input-group-append">
+              <div class="input-group-text">
+                <span class="fas fa-lock"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-group mb-3">
+            <input type="password" class="form-control" placeholder="Cek Password" id="cekPassword">
+            <div class="input-group-append">
+              <div class="input-group-text">
+                <span class="fas fa-lock"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-8">
+              <div class="icheck-primary">
+                <input type="checkbox" id="agreeTerms" name="terms" value="agree">
+                <label for="agreeTerms">
+                  I agree to the <a href="#">terms</a>
+                </label>
+              </div>
+            </div>
+            <!-- /.col -->
+            <div class="col-4">
+              <button type="button" class="btn btn-block btn-primary" onclick="daftar()" id="button">Daftar</button>
+            </div>
+            <!-- /.col -->
+          </div>
+        </form>
+        <!-- /.form-box -->
+      </div><!-- /.card -->
+    </div>
+    <!-- /.register-box -->
+
+    <script>
+      let i = 0, text
+      text = "Selamat Datang di Sistem Informasi Tugas Akhir"
+      function efekKetik() {
+        if (i < text.length) {
+          document.getElementById('efekMengetik').innerHTML += text.charAt(i)
+          i++
+          setTimeout(efekKetik, 200)
+        }
+      }
+      efekKetik()
+      function daftar() {
+        let namaLengkap = document.getElementById('namaLengkap').value
+        let prodi = document.getElementById('prodi').value
+        let username = document.getElementById('username').value
+        let password = document.getElementById('password').value
+        let cekPassword = document.getElementById('cekPassword').value
+        let form = document.getElementById('form')
+
+        if (namaLengkap.length < 30 && prodi.length < 30 && username.length < 30 && password.length < 15 && password == cekPassword) {
+          alert("Berhasil Terdaftar")
+          form.submit()
+        }
+        else {
+          alert("Tidak Berhasil Terdaftar! Coba lagi")
+        }
+
+      }
+
+    </script>
+    <!-- jQuery -->
+    <script src="assets/plugins/jquery/jquery.min.js"></script>
+    <!-- Bootstrap 4 -->
+    <script src="assets/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- AdminLTE App -->
+    <script src="assets/dist/js/adminlte.min.js"></script>
+</body>
+
+</html>
